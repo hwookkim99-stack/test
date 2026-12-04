@@ -3,83 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#9edcf5">
+  <meta name="theme-color" content="#87CEEB">
   <title>나의 첫 웹사이트</title>
   <style>
+    :root {
+      --sky: #87ceeb;
+      --deep: #245477;
+      --white: #ffffff;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
-      color: #18364a;
-      background: linear-gradient(145deg, #bceaff, #83c9ec);
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      color: #24445a;
+      background: linear-gradient(160deg, #bdeaff 0%, var(--sky) 55%, #e8f8ff 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 28px 16px;
     }
-    main {
+
+    .page {
       width: min(100%, 720px);
-      background: rgba(255,255,255,.9);
-      border-radius: 24px;
-      padding: clamp(24px, 6vw, 48px);
-      box-shadow: 0 14px 38px rgba(30, 91, 125, .15);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      padding: clamp(24px, 6vw, 52px);
+      box-shadow: 0 18px 45px rgba(35, 93, 125, 0.16);
       text-align: center;
     }
-    .sun { font-size: 2.8rem; margin-bottom: 8px; }
-    h1 { margin: 0 0 14px; font-size: clamp(2rem, 7vw, 3rem); color: #17618a; }
-    .intro { font-size: 1.08rem; line-height: 1.9; margin: 0 auto 28px; max-width: 560px; }
-    h2 { color: #17618a; margin: 28px 0 14px; font-size: 1.35rem; }
-    .hobbies { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: 0; list-style: none; }
-    .hobbies li { background: #e3f5ff; border: 1px solid #c2e8fa; border-radius: 999px; padding: 10px 16px; font-size: .98rem; }
-    button {
-      margin-top: 30px; border: 0; border-radius: 999px; padding: 14px 28px;
-      background: #1976a5; color: white; font-size: 1rem; font-weight: 700;
-      cursor: pointer; transition: transform .15s, background .15s;
+
+    .cloud {
+      font-size: clamp(42px, 10vw, 64px);
+      margin-bottom: 8px;
     }
-    button:hover { background: #105d85; transform: translateY(-2px); }
-    button:focus-visible { outline: 3px solid #f2b84b; outline-offset: 4px; }
-    #greeting { min-height: 1.8em; margin: 18px 0 0; color: #17618a; font-weight: 700; }
-    footer { margin-top: 34px; color: #668293; font-size: .85rem; }
+
+    h1 {
+      margin: 0;
+      color: var(--deep);
+      font-size: clamp(2rem, 7vw, 3.1rem);
+      line-height: 1.2;
+      letter-spacing: -0.06em;
+    }
+
+    .subtitle {
+      margin: 14px 0 30px;
+      color: #5c8298;
+      font-size: 1rem;
+    }
+
+    section {
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 18px;
+      background: #f1faff;
+      text-align: left;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      color: #286486;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.8;
+      word-break: keep-all;
+    }
+
+    .hobbies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hobby {
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: #245477;
+      background: #d9f1ff;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+
+    button {
+      margin-top: 28px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 28px;
+      color: white;
+      background: #287eaa;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 7px 16px rgba(40, 126, 170, .22);
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    button:hover { background: #1f668d; transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #174c6b; outline-offset: 4px; }
+
+    #greeting {
+      min-height: 1.8em;
+      margin-top: 16px;
+      color: #286486;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: #7896a8;
+      font-size: .85rem;
+    }
+
     @media (max-width: 420px) {
       body { padding: 14px 10px; }
-      main { border-radius: 18px; }
-      .intro { font-size: 1rem; }
-      .hobbies { gap: 8px; }
-      .hobbies li { font-size: .9rem; padding: 9px 13px; }
+      .page { border-radius: 22px; padding: 25px 18px; }
+      section { padding: 18px; }
+      button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="sun" aria-hidden="true">☀️</div>
+  <main class="page">
+    <div class="cloud" aria-hidden="true">☁️</div>
     <h1>나의 첫 웹사이트</h1>
-    <p class="intro">
-      안녕하세요! 저를 소개하는 작은 공간에 오신 것을 환영합니다.<br>
-      새로운 것을 배우고, 즐거운 경험을 하나씩 쌓아가는 것을 좋아합니다.
-    </p>
+    <p class="subtitle">하늘처럼 맑고 즐거운 나의 작은 공간</p>
 
-    <section aria-labelledby="hobby-title">
-      <h2 id="hobby-title">내 취미</h2>
-      <ul class="hobbies">
-        <li>💃 스포츠댄스</li>
-        <li>🎵 음악 감상</li>
-        <li>📚 좋은 글 읽기</li>
-        <li>🎨 사진과 이미지 만들기</li>
-      </ul>
+    <section>
+      <h2>👋 나를 소개합니다</h2>
+      <p>
+        안녕하세요! 새로운 것을 배우고 경험하는 일을 좋아합니다.
+        작은 도전도 즐기며, 매일 조금씩 성장하는 사람이 되고 싶습니다.
+      </p>
     </section>
 
-    <button id="helloButton" type="button">인사하기</button>
+    <section>
+      <h2>🎨 나의 취미</h2>
+      <p>제가 즐기는 활동들을 소개합니다.</p>
+      <div class="hobbies">
+        <span class="hobby">💃 스포츠댄스</span>
+        <span class="hobby">📚 좋은 글 읽기</span>
+        <span class="hobby">🎨 사진과 이미지 만들기</span>
+      </div>
+    </section>
+
+    <button type="button" id="helloButton">인사하기</button>
     <p id="greeting" role="status" aria-live="polite"></p>
-    <footer>방문해 주셔서 감사합니다 😊</footer>
+
+    <footer>방문해 주셔서 감사합니다 ☀️</footer>
   </main>
 
   <script>
-    const button = document.getElementById("helloButton");
+    const helloButton = document.getElementById("helloButton");
     const greeting = document.getElementById("greeting");
 
-    button.addEventListener("click", () => {
-      greeting.textContent = "반갑습니다! 오늘도 즐겁고 행복한 하루 보내세요. 🌷";
+    helloButton.addEventListener("click", () => {
+      greeting.textContent = "안녕하세요! 제 웹사이트에 오신 것을 환영합니다. 😊";
     });
   </script>
 </body>
